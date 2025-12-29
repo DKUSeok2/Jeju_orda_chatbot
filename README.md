@@ -129,15 +129,16 @@ chmod +x start_services.sh
 ```
 
 이 스크립트는 다음을 순차적으로 실행합니다:
-1. AI Chatbot Service (포트 8002)
-2. Backend API Server (포트 8000)
-3. Flutter Mobile App
+1. AI RAG Service (포트 8002)
+2. Multi-Agent Chatbot (포트 8001)
+3. Backend API Server (포트 8000)
+4. Flutter Mobile App
 
 ### 4. 수동 실행
 
 각 서비스를 별도 터미널에서 실행:
 
-**터미널 1: AI Chatbot**
+**터미널 1: AI RAG Service**
 ```bash
 cd advanced_jeju_chatbot
 pip install -r requirements.txt
@@ -145,12 +146,21 @@ python setup_data.py
 python api/main.py
 ```
 
-**터미널 2: Backend API**
+**터미널 2: Multi-Agent Chatbot**
+```bash
+cd simple_jeju_chatbot
+pip install -r requirements.txt
+python smart_chatbot.py
+```
+
+**터미널 3: Backend API**
 ```bash
 cd backend
 pip install -r requirements.txt
 python main.py
 ```
+
+**터미널 4: Flutter App**
 
 **터미널 3: Flutter App**
 ```bash
@@ -161,7 +171,8 @@ flutter run
 
 ### 5. 접속 확인
 
-- 🤖 **AI Chatbot API**: http://localhost:8002/docs
+- 🤖 **AI RAG API**: http://localhost:8002/docs
+- 💬 **Multi-Agent Chatbot**: http://localhost:8001/health
 - ⚙️ **Backend API**: http://localhost:8000/docs
 - 📱 **Flutter App**: 시뮬레이터/에뮬레이터에서 실행
 
@@ -194,6 +205,11 @@ Jeju_orda_chatbot/
 │   │   ├── raw/                   # 원본 데이터
 │   │   ├── processed/             # 처리된 데이터
 │   │   └── vector_store/          # 벡터 DB
+│   └── README.md
+│
+├── 💬 simple_jeju_chatbot/         # 멀티 에이전트 챗봇
+│   ├── smart_chatbot.py           # LangGraph 에이전트
+│   ├── smart_chatbot_ui.html      # 웹 UI
 │   └── README.md
 │
 ├── 🚀 start_services.sh            # 통합 실행 스크립트
