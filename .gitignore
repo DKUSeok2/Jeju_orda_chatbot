@@ -1,0 +1,58 @@
+# ====================================
+# Orda Project - Root .gitignore
+# ====================================
+
+# Environment variables (전체 프로젝트)
+**/.env
+**/.env.local
+**/.env.*.local
+
+# Python
+**/__pycache__/
+**/*.py[cod]
+**/*$py.class
+**/venv/
+**/env/
+**/ENV/
+**/.venv/
+**/.pytest_cache/
+
+# Flutter/Dart
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/.packages
+**/build/
+**/ios/Pods/
+
+# Database & Logs
+**/*.db
+**/*.sqlite
+**/*.sqlite3
+**/*.log
+
+# Vector stores & Cache
+**/data/vector_store/
+**/data/logs/
+**/embedding_cache/
+**/chroma.sqlite3
+
+# IDE
+.vscode/
+.idea/
+**/*.swp
+**/*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.bak
+
+# Jupyter
+**/.ipynb_checkpoints/
+
+# Backup files
+backup/
+
+
